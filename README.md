@@ -165,8 +165,8 @@ The memory layer for that runtime is memvid, kept behind one function boundary s
 | Role | Early design | Now | Why |
 | --- | --- | --- | --- |
 | Compression workers | Cloud workers | Meta Llama via Ollama, local | free; drafts stay on the PC |
-| Input / output guard | NVIDIA NeMo Guardrails | our rules (`nc_guard` + legal-service guard) | same job without the install; NeMo returns as an optional layer |
-| Agent sandbox | NVIDIA NemoClaw / OpenShell | git worktree + NightCoder gates | rollback on failure, remote-change detection, no push |
+| Input / output guard | external guardrail library | our rules (`nc_guard` + legal-service guard) | same job without the install; NeMo returns as an optional layer |
+| Agent sandbox | external agent sandbox | git worktree + NightCoder gates | rollback on failure, remote-change detection, no push |
 | Orchestrator | FastAPI server + task queue | `nc2.py` + `inbox/` / `outbox/` folders | runs for nights on one PC; files are the queue and the status page |
 | Spend | usage accounting | subscriptions only, hard caps, purchase kill | a paid API coder was tried and dropped for low code quality |
 | Product shape | one tool with two modes | two products on one shared layer | different audiences, different release pace |
